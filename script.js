@@ -85,3 +85,39 @@ window.addEventListener("load", () => {
     window.setTimeout(() => intro.remove(), 4000);
   }
 });
+
+
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const filters = document.querySelectorAll(".gallery-filter");
+  const items = document.querySelectorAll(".gallery-item");
+
+  filters.forEach(function (filter) {
+
+    filter.addEventListener("click", function () {
+
+      const selectedFilter = this.dataset.filter;
+
+      filters.forEach(function (button) {
+        button.classList.remove("active");
+      });
+
+      this.classList.add("active");
+
+      items.forEach(function (item) {
+
+        const eventName = item.dataset.event;
+
+        item.style.display =
+          selectedFilter === "all" || eventName === selectedFilter
+            ? ""
+            : "none";
+
+      });
+
+    });
+
+  });
+
+});
